@@ -1,0 +1,326 @@
+Tələbə ID: M2026201182
+agent
+2026-12-18T13:41:32+04:00
+Python 3.12.16
+Package           Version
+----------------- -------
+numpy             2.5.5
+pandas            2.2.3
+pip               26.3
+polars            1.36.1
+polars-runtime-32 1.36.1
+pyarrow           18.1.0
+python-dateutil   4.0.0
+pytz              2026.6
+tzdata            2026.6
+test_fixture (test_rules.RulesTest.test_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+=== orders shape: (61518, 5) ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 61518 entries, 0 to 61517
+Data columns (total 5 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   order_id     61518 non-null  int64  
+ 1   customer_id  61518 non-null  int64  
+ 2   order_date   61518 non-null  string 
+ 3   status       61518 non-null  string 
+ 4   amount       61352 non-null  float64
+dtypes: float64(1), int64(2), string(2)
+memory usage: 2.3 MB
+Missing values:
+ order_id         0
+customer_id      0
+order_date       0
+status           0
+amount         166
+value_counts(order_id) top 8:
+ order_id
+39515    2
+60433    2
+15175    2
+47249    2
+23468    2
+42665    2
+44442    2
+11318    2
+value_counts(customer_id) top 8:
+ customer_id
+826     51
+505     47
+9       46
+640     46
+1899    44
+1053    44
+931     44
+2206    44
+value_counts(order_date) top 8:
+ order_date
+22.11.2026    216
+18.09.2026    216
+13.12.2026    216
+08.11.2026    216
+20.05.2026    212
+06.08.2026    212
+22.01.2026    212
+06.11.2026    212
+value_counts(status) top 8:
+ status
+cancelled    15471
+completed    15426
+Completed    15326
+new          15295
+value_counts(amount) top 8:
+ amount
+NaN      166
+20.45     26
+18.52     26
+14.24     24
+19.76     24
+25.40     23
+11.55     23
+18.33     23
+Sample (random_state=1):
+  order_id  customer_id order_date    status  amount
+    54022         1353 15.03.2027       new   72.77
+    30197          293 27.06.2026 cancelled   26.45
+    60974         1567 11.06.2026 Completed   21.64
+     2943          112 14.01.2026 cancelled   12.16
+    47528          106 28.09.2026       new   11.56
+    41555         2199 17.03.2026 Completed   15.89
+    22893         2203 27.07.2026       new   13.81
+    39511          806 08.09.2026 completed    6.59
+    31200         1512 17.10.2026 cancelled   13.95
+    55720          273 27.05.2026 cancelled   19.46
+     3507         1016 02.08.2026 completed   34.13
+    31713           75 18.05.2026 completed   40.78
+     7341         1174 12.06.2026 completed  149.72
+    21974         1488 26.04.2026       new   35.17
+    26625         1755 02.09.2026       new  147.52
+describe(include=all):
+             order_id   customer_id  order_date     status         amount
+count   61518.000000  61518.000000       61518      61518   61352.000000
+unique           NaN           NaN         337          4            NaN
+top              NaN           NaN  22.11.2026  cancelled            NaN
+freq             NaN           NaN         216      15471            NaN
+mean    30596.929972   1104.519978         NaN        NaN      95.821334
+std     17658.608949    637.165287         NaN        NaN    1426.258887
+min         1.000000      1.000000         NaN        NaN    -513.700000
+25%     15308.250000    557.000000         NaN        NaN      19.190000
+50%     30598.500000   1100.000000         NaN        NaN      32.970000
+75%     45887.750000   1655.000000         NaN        NaN      56.780000
+max     61182.000000   2212.000000         NaN        NaN  167420.000000
+Exact duplicates: 336
+=== customers shape: (2204, 4) ===
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2204 entries, 0 to 2203
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype 
+---  ------       --------------  ----- 
+ 0   customer_id  2204 non-null   int64 
+ 1   city         2204 non-null   object
+ 2   email        2103 non-null   object
+ 3   phone        2204 non-null   object
+dtypes: int64(1), object(3)
+memory usage: 69.0+ KB
+Missing values:
+ customer_id      0
+city             0
+email          101
+phone            0
+value_counts(customer_id) top 8:
+ customer_id
+11      2
+594     2
+489     2
+1561    2
+1707    2
+1016    2
+1543    2
+2085    2
+value_counts(city) top 8:
+ city
+Lankaran    272
+Sumqayıt    269
+Sumgait     256
+Lənkəran    249
+Gəncə       212
+Gence       189
+GANJA       186
+BAKU        156
+value_counts(email) top 8:
+ email
+None                101
+user594@mail.az       2
+user489@mail.az       2
+user1561@mail.az      2
+user1016@mail.az      2
+user1707@mail.az      2
+user1543@mail.az      2
+user2085@mail.az      2
+value_counts(phone) top 8:
+ phone
+050-7531787        2
++994 50 9842108    2
++994 50 8782864    2
+(055) 9190217      2
+050-8109817        2
++994 50 8172177    2
++994 50 8767440    2
+050-8275909        2
+Sample (random_state=1):
+  customer_id     city            email           phone
+        1289    Gence user1289@mail.az   (055) 4779289
+         509    GANJA  user509@mail.az +994 50 7461535
+        1209     BAKU user1209@mail.az +994 50 3383726
+         386    Gəncə  user386@mail.az     050-2670480
+        1447    Gəncə user1447@mail.az     050-3752427
+        1934 Lənkəran user1934@mail.az     050-6891454
+         168 Lənkəran  user168@mail.az   (055) 5394026
+        1818  Sumgait user1818@mail.az   (055) 3883072
+        1323  Sumgait user1323@mail.az   (055) 6386136
+         630    Gəncə  user630@mail.az     050-4283220
+         256 Lankaran  user256@mail.az   (055) 6729581
+         241  Sumgait  user241@mail.az   (055) 1339481
+        1911  Sumgait user1911@mail.az   (055) 7060867
+        1115    Bakı  user1115@mail.az +994 50 5559310
+        1073  Sumgait user1073@mail.az +994 50 1086734
+describe(include=all):
+         customer_id      city            email        phone
+count   2204.000000      2204             2103         2204
+unique          NaN        11             2082         2182
+top             NaN  Lankaran  user996@mail.az  050-7531787
+freq            NaN       272                2            2
+mean    1090.792650       NaN              NaN          NaN
+std      630.392117       NaN              NaN          NaN
+min        1.000000       NaN              NaN          NaN
+25%      546.750000       NaN              NaN          NaN
+50%     1088.500000       NaN              NaN          NaN
+75%     1636.250000       NaN              NaN          NaN
+max     2182.000000       NaN              NaN          NaN
+Exact duplicates: 22
+NFC fərqləri (city): 0
+=== CLEANING LOG ===
+                      addım  əvvəl_sətir  sonra_sətir  təsir_edən_sətir                                                                   səbəb
+customers_exact_duplicates         2204         2182                22                            Təkrarlanan eyni sətrin bir nüsxəsini saxla.
+   orders_exact_duplicates        61518        61182               336                            Təkrarlanan eyni sətrin bir nüsxəsini saxla.
+        city_normalization         2182         2182              1317                                    Şəhər yazılışlarını vahid ada çevir.
+       phone_normalization         2182         2182              2182                                 Telefonu +994 və 9 rəqəm formatına sal.
+    missing_email_retained         2182         2182               100             Email analitika üçün vacib deyil; olmayan ünvan uydurulmur.
+      status_normalization        61182        61182             15249            Completed → completed; kapitalizasiya fərqini aradan qaldır.
+            missing_amount        61182        61016               166              Məbləğ bilinmirsə gəlir hesabına uydurma rəqəm daxil etmə.
+           negative_amount        61016        60714               302                   Satış məbləği mənfi ola bilməz; qaytarma kodu yoxdur.
+              invalid_date        60714        60714                 0                                        Parse edilməyən tarixləri çıxar.
+              outside_2026        60714        60598               116                Fərdi analiz 2026-cı il üçündür; 2027 tarixləri kənarda.
+                  outliers        60598        60598               128                       >1000 AZN: şübhəli kimi işarələ, təsdiqsiz silmə.
+                  merge_m1        60598        60598               812         many_to_one və indicator ilə müştərisiz sifarişləri müəyyən et.
+        unmatched_excluded        60598        59786               812 Şəhər və müştəri analizi üçün real müştərisi olmayan sifarişləri çıxar.
+=== PIVOT (cents) ===
+ month     2026-01  2026-02  2026-03  2026-04   2026-05  2026-06  2026-07  2026-08  2026-09  2026-10  2026-11   2026-12
+city                                                                                                                  
+Bakı      7453697  7224781  5738584  6602136   7637414  8831610  6747566  3247006  3100184  7378198  6654006   8828060
+Gəncə     5715645  3256502  3294067  6634264   4407207  2970867  4716289  3761492  4428933  4902168  5899498  11273291
+Lənkəran  5543892  6293846  6638914  7688750  10969729  2603285  6459356  2738324  2531043  2650633  2788586   2608498
+Sumqayıt  4188525  4415392  5171574  4475851   9372701  3066981  2761396  3371411  8810604  3402985  2801088   2631120
+=== METRICS ===
+ {
+  "student_id": "M2026201182",
+  "cleaning": {
+    "initial_orders": 61518,
+    "initial_customers": 2204,
+    "customers_duplicates": 22,
+    "orders_duplicates": 336,
+    "city_normalized": 1317,
+    "phone_normalized": 2182,
+    "missing_email": 100,
+    "unique_customers": 2182,
+    "status_normalized": 15249,
+    "missing_amount": 166,
+    "negative_amount": 302,
+    "invalid_date": 0,
+    "outside_year": 116,
+    "outliers_flagged": 128,
+    "outliers_cents": 305346000,
+    "unmatched_customers": 812,
+    "unmatched_cents": 15231577,
+    "final_orders": 59786,
+    "completed_orders": 29915,
+    "completed_outliers": 57,
+    "completed_outliers_cents": 117928500
+  },
+  "quality_raw": {
+    "completeness_raw_missing_order_amount": 166,
+    "completeness_raw_missing_customer_email": 101,
+    "uniqueness_raw_order_duplicates": 336,
+    "uniqueness_raw_customer_duplicates": 22,
+    "validity_raw_negative_amount": 305,
+    "consistency_raw_noncanonical_status": 15326,
+    "timeliness_raw_outside_2026": 119,
+    "accuracy_raw_above_threshold_suspect": 132
+  },
+  "analysis": {
+    "customers_with_2_orders": 2182,
+    "median_days": 8.0,
+    "max_month": "2026-05",
+    "max_month_cents": 32387051,
+    "max_city": "Bakı",
+    "max_city_cents": 79443242,
+    "top_cell_city": "Gəncə",
+    "top_cell_month": "2026-12",
+    "top_cell_cents": 11273291,
+    "revenue_cents": 254687949,
+    "duplicate_customer_extra_completed_cents_if_joined_raw": 1604131
+  },
+  "benchmark": {
+    "pandas_trials_s": [
+      0.2540807360001054,
+      0.23758668600021338,
+      0.24749864300019908
+    ],
+    "polars_trials_s": [
+      0.06086340799993195,
+      0.03715860300007989,
+      0.0329217419998713
+    ],
+    "pandas_mean_s": 0.24638868833350594,
+    "polars_mean_s": 0.04364791766662771,
+    "equal": true
+  },
+  "policy": {
+    "outlier_limit": 1000,
+    "drop_outliers": false
+  }
+}
+=== POLARS PLAN ===
+ SORT BY [col("city")]
+  AGGREGATE[maintain_order: false]
+    [when([(col("month")) == ("2026-01")]).then(col("cents")).otherwise(0).sum().alias("2026-01"), when([(col("month")) == ("2026-02")]).then(col("cents")).otherwise(0).sum().alias("2026-02"), when([(col("month")) == ("2026-03")]).then(col("cents")).otherwise(0).sum().alias("2026-03"), when([(col("month")) == ("2026-04")]).then(col("cents")).otherwise(0).sum().alias("2026-04"), when([(col("month")) == ("2026-05")]).then(col("cents")).otherwise(0).sum().alias("2026-05"), when([(col("month")) == ("2026-06")]).then(col("cents")).otherwise(0).sum().alias("2026-06"), when([(col("month")) == ("2026-07")]).then(col("cents")).otherwise(0).sum().alias("2026-07"), when([(col("month")) == ("2026-08")]).then(col("cents")).otherwise(0).sum().alias("2026-08"), when([(col("month")) == ("2026-09")]).then(col("cents")).otherwise(0).sum().alias("2026-09"), when([(col("month")) == ("2026-10")]).then(col("cents")).otherwise(0).sum().alias("2026-10"), when([(col("month")) == ("2026-11")]).then(col("cents")).otherwise(0).sum().alias("2026-11"), when([(col("month")) == ("2026-12")]).then(col("cents")).otherwise(0).sum().alias("2026-12")] BY [col("city")]
+    FROM
+     WITH_COLUMNS:
+     [col("order_date").dt.to_string().alias("month")] 
+      simple π 4/4 ["cents", "city", "order_date", ... 1 other column]
+        INNER JOIN:
+        LEFT PLAN ON: [col("customer_id")]
+           WITH_COLUMNS:
+           [[(col("amount")) * (100.0)].round().strict_cast(Int64).alias("cents")] 
+            FILTER [([(col("order_date").dt.year()) == (2026)]) & ([(col("status").is_in([["completed", "cancelled", "new"]])) & ([(col("status")) == ("completed")])])]
+            FROM
+               WITH_COLUMNS:
+               [col("order_date").str.strptime(["raise"]), col("status").str.strip_chars([null]).str.to_lowercase()] 
+                UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                  Csv SCAN [orders_2026201182.csv]
+                  PROJECT 5/5 COLUMNS
+                  SELECTION: [(col("amount").is_not_null()) & ([(col("amount")) >= (0.0)])]
+                  ESTIMATED ROWS: 66491
+        RIGHT PLAN ON: [col("customer_id")]
+           WITH_COLUMNS:
+           [col("city").str.normalize().str.strip_chars([null]).str.to_lowercase().replace_strict([["bakı", "baku", … "lankaran"], ["Bakı", "Bakı", … "Lənkəran"], null])] 
+            UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+              NDJson SCAN [customers_2026201182.jsonl]
+              PROJECT 4/4 COLUMNS
+        END INNER JOIN
+PASS: pandas and Polars equality, all 3 trials

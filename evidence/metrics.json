@@ -1,0 +1,68 @@
+{
+  "student_id": "M2026201182",
+  "cleaning": {
+    "initial_orders": 61518,
+    "initial_customers": 2204,
+    "customers_duplicates": 22,
+    "orders_duplicates": 336,
+    "city_normalized": 1317,
+    "phone_normalized": 2182,
+    "missing_email": 100,
+    "unique_customers": 2182,
+    "status_normalized": 15249,
+    "missing_amount": 166,
+    "negative_amount": 302,
+    "invalid_date": 0,
+    "outside_year": 116,
+    "outliers_flagged": 128,
+    "outliers_cents": 305346000,
+    "unmatched_customers": 812,
+    "unmatched_cents": 15231577,
+    "final_orders": 59786,
+    "completed_orders": 29915,
+    "completed_outliers": 57,
+    "completed_outliers_cents": 117928500
+  },
+  "quality_raw": {
+    "completeness_raw_missing_order_amount": 166,
+    "completeness_raw_missing_customer_email": 101,
+    "uniqueness_raw_order_duplicates": 336,
+    "uniqueness_raw_customer_duplicates": 22,
+    "validity_raw_negative_amount": 305,
+    "consistency_raw_noncanonical_status": 15326,
+    "timeliness_raw_outside_2026": 119,
+    "accuracy_raw_above_threshold_suspect": 132
+  },
+  "analysis": {
+    "customers_with_2_orders": 2182,
+    "median_days": 8.0,
+    "max_month": "2026-05",
+    "max_month_cents": 32387051,
+    "max_city": "Bakı",
+    "max_city_cents": 79443242,
+    "top_cell_city": "Gəncə",
+    "top_cell_month": "2026-12",
+    "top_cell_cents": 11273291,
+    "revenue_cents": 254687949,
+    "duplicate_customer_extra_completed_cents_if_joined_raw": 1604131
+  },
+  "benchmark": {
+    "pandas_trials_s": [
+      0.2540807360001054,
+      0.23758668600021338,
+      0.24749864300019908
+    ],
+    "polars_trials_s": [
+      0.06086340799993195,
+      0.03715860300007989,
+      0.0329217419998713
+    ],
+    "pandas_mean_s": 0.24638868833350594,
+    "polars_mean_s": 0.04364791766662771,
+    "equal": true
+  },
+  "policy": {
+    "outlier_limit": 1000,
+    "drop_outliers": false
+  }
+}

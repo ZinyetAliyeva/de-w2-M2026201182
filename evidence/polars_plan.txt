@@ -1,0 +1,27 @@
+SORT BY [col("city")]
+  AGGREGATE[maintain_order: false]
+    [when([(col("month")) == ("2026-01")]).then(col("cents")).otherwise(0).sum().alias("2026-01"), when([(col("month")) == ("2026-02")]).then(col("cents")).otherwise(0).sum().alias("2026-02"), when([(col("month")) == ("2026-03")]).then(col("cents")).otherwise(0).sum().alias("2026-03"), when([(col("month")) == ("2026-04")]).then(col("cents")).otherwise(0).sum().alias("2026-04"), when([(col("month")) == ("2026-05")]).then(col("cents")).otherwise(0).sum().alias("2026-05"), when([(col("month")) == ("2026-06")]).then(col("cents")).otherwise(0).sum().alias("2026-06"), when([(col("month")) == ("2026-07")]).then(col("cents")).otherwise(0).sum().alias("2026-07"), when([(col("month")) == ("2026-08")]).then(col("cents")).otherwise(0).sum().alias("2026-08"), when([(col("month")) == ("2026-09")]).then(col("cents")).otherwise(0).sum().alias("2026-09"), when([(col("month")) == ("2026-10")]).then(col("cents")).otherwise(0).sum().alias("2026-10"), when([(col("month")) == ("2026-11")]).then(col("cents")).otherwise(0).sum().alias("2026-11"), when([(col("month")) == ("2026-12")]).then(col("cents")).otherwise(0).sum().alias("2026-12")] BY [col("city")]
+    FROM
+     WITH_COLUMNS:
+     [col("order_date").dt.to_string().alias("month")] 
+      simple π 4/4 ["cents", "city", "order_date", ... 1 other column]
+        INNER JOIN:
+        LEFT PLAN ON: [col("customer_id")]
+           WITH_COLUMNS:
+           [[(col("amount")) * (100.0)].round().strict_cast(Int64).alias("cents")] 
+            FILTER [([(col("order_date").dt.year()) == (2026)]) & ([(col("status").is_in([["completed", "cancelled", "new"]])) & ([(col("status")) == ("completed")])])]
+            FROM
+               WITH_COLUMNS:
+               [col("order_date").str.strptime(["raise"]), col("status").str.strip_chars([null]).str.to_lowercase()] 
+                UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                  Csv SCAN [orders_2026201182.csv]
+                  PROJECT 5/5 COLUMNS
+                  SELECTION: [(col("amount").is_not_null()) & ([(col("amount")) >= (0.0)])]
+                  ESTIMATED ROWS: 66491
+        RIGHT PLAN ON: [col("customer_id")]
+           WITH_COLUMNS:
+           [col("city").str.normalize().str.strip_chars([null]).str.to_lowercase().replace_strict([["bakı", "baku", … "lankaran"], ["Bakı", "Bakı", … "Lənkəran"], null])] 
+            UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+              NDJson SCAN [customers_2026201182.jsonl]
+              PROJECT 4/4 COLUMNS
+        END INNER JOIN

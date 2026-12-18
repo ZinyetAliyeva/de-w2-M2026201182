@@ -1,0 +1,14 @@
+addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+customers_exact_duplicates,2204,2182,22,Təkrarlanan eyni sətrin bir nüsxəsini saxla.
+orders_exact_duplicates,61518,61182,336,Təkrarlanan eyni sətrin bir nüsxəsini saxla.
+city_normalization,2182,2182,1317,Şəhər yazılışlarını vahid ada çevir.
+phone_normalization,2182,2182,2182,Telefonu +994 və 9 rəqəm formatına sal.
+missing_email_retained,2182,2182,100,Email analitika üçün vacib deyil; olmayan ünvan uydurulmur.
+status_normalization,61182,61182,15249,Completed → completed; kapitalizasiya fərqini aradan qaldır.
+missing_amount,61182,61016,166,Məbləğ bilinmirsə gəlir hesabına uydurma rəqəm daxil etmə.
+negative_amount,61016,60714,302,Satış məbləği mənfi ola bilməz; qaytarma kodu yoxdur.
+invalid_date,60714,60714,0,Parse edilməyən tarixləri çıxar.
+outside_2026,60714,60598,116,Fərdi analiz 2026-cı il üçündür; 2027 tarixləri kənarda.
+outliers,60598,60598,128,">1000 AZN: şübhəli kimi işarələ, təsdiqsiz silmə."
+merge_m1,60598,60598,812,many_to_one və indicator ilə müştərisiz sifarişləri müəyyən et.
+unmatched_excluded,60598,59786,812,Şəhər və müştəri analizi üçün real müştərisi olmayan sifarişləri çıxar.
